@@ -1,0 +1,25 @@
+# LaTeX build artifacts. The PDF is built from source, so it is not tracked;
+# paper.tex plus references.bib is what matters.
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# macOS
+.DS_Store
+
+# NOTE: data files are NOT ignored here on purpose. Small datasets should be
+# committed so the analysis is reproducible. If a file is very large (>50 MB),
+# add it below and commit the script that downloads it instead.
+#
+# data/raw/some_huge_file.csv

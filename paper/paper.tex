@@ -1,0 +1,135 @@
+% ============================================================================
+% Econ 566 term paper
+%
+% This file compiles as-is. Try that first, before changing anything:
+%
+%     pdflatex paper
+%     bibtex   paper
+%     pdflatex paper
+%     pdflatex paper
+%
+% (Three passes. The first writes the citation list, bibtex builds the
+% bibliography, and the last two resolve references and page numbers.)
+%
+% The sections below are conventional, NOT required. Organize the paper to fit
+% your argument. A paper that works through a real question in an unusual order
+% is better than one that fills in these headings.
+% ============================================================================
+
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath, amssymb}     % equations
+\usepackage{graphicx}             % figures
+\usepackage{booktabs}             % tables that do not look like spreadsheets
+\usepackage{float}
+\usepackage[section]{placeins}    % keeps floats inside their section
+\usepackage{natbib}               % citations: \citet and \citep
+\usepackage[hidelinks]{hyperref}  % clickable cross-references
+
+% plainnat ships with natbib, so this compiles on any TeX installation.
+% Swap in a journal style (aer.bst, econ.bst) later if you want one.
+\bibliographystyle{plainnat}
+
+\doublespacing
+
+\title{A Specific Question About a Specific Policy\thanks{Econ 566, University of Alberta. Replace this footnote with any acknowledgements.}}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent One paragraph. State the question, how you answer it, and what you find.
+Write this last.
+\end{abstract}
+
+\bigskip
+
+\section{Introduction}
+
+State the question in the first paragraph. Say why the answer is not obvious, and
+what you find.
+
+Here is how citations work. A parenthetical citation looks like this
+\citep{weitzman1974}, and an in-text one reads like \citet{coase1960} argued.
+Both pull from \texttt{references.bib}. Add entries there as you go rather than
+at the end. Google Scholar will export BibTeX for almost anything: click the
+quotation-mark icon under a result, then ``BibTeX''.
+
+\section{Background}
+
+Describe the policy. What changed, when, and for whom? This section does the work
+of convincing the reader that there is something here worth measuring.
+
+\section{Conceptual framework}
+
+Whatever theory the paper needs, and no more. Equations are numbered and
+referenced like this:
+
+\begin{equation}\label{eq:foc}
+  \frac{\partial W}{\partial e} \;=\; MB(e) - MD(e) \;=\; 0 .
+\end{equation}
+
+\noindent Equation~\eqref{eq:foc} is the standard first-order condition. Note the
+\verb|\label| and \verb|\eqref| pair: never type an equation number by hand,
+because it will be wrong the moment you insert another equation.
+
+\section{Data}
+
+Where the data came from, what the unit of observation is, how many there are,
+and what you had to do to make it usable. Be honest about what you dropped.
+
+Table~\ref{tab:summary} is a hand-built example. In practice, generate tables
+from your analysis code rather than typing them — see \texttt{code/make\_table.R}.
+That way a change to the sample updates the paper automatically instead of
+silently leaving a stale number in the text.
+
+\begin{table}[H]
+\centering
+\caption{Summary statistics}
+\label{tab:summary}
+\begin{tabular}{lrrrr}
+\toprule
+                      & Mean   & Std.\ dev. & Min   & Max    \\
+\midrule
+Emissions (kt)        & 124.3  & 88.1       & 2.4   & 611.0  \\
+Treated               & 0.41   & 0.49       & 0     & 1      \\
+Output (\$m)          & 57.9   & 40.2       & 1.1   & 288.4  \\
+\midrule
+\multicolumn{5}{l}{\footnotesize Observations: 1,842 facility-years, 2010--2024.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Empirical strategy}
+
+What comparison identifies the effect, and what has to be true for that
+comparison to mean what you want it to mean. State the assumption plainly, then
+say why it is or is not plausible here. This is the part readers will press on.
+
+\section{Results}
+
+Report the estimate, its precision, and what it implies in units a person cares
+about. Then say what would have to be true for the estimate to be wrong.
+
+% To include a figure produced by your code:
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.8\textwidth]{figures/event_study.pdf}
+%   \caption{Event study estimates.}
+%   \label{fig:event}
+% \end{figure}
+
+\section{Conclusion}
+
+What the paper establishes, what it does not, and what you would do next with
+more time or better data.
+
+\clearpage
+\bibliography{references}
+
+\end{document}
