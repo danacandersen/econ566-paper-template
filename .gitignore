@@ -1,5 +1,5 @@
-# LaTeX build artifacts. The PDF is built from source, so it is not tracked;
-# paper.tex plus references.bib is what matters.
+# LaTeX build artifacts. Commit paper.pdf itself along with the source — both are
+# wanted. These are the intermediate files that are not.
 *.aux
 *.log
 *.out

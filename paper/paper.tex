@@ -28,6 +28,18 @@
 \usepackage{natbib}               % citations: \citet and \citep
 \usepackage[hidelinks]{hyperref}  % clickable cross-references
 
+% Required by tables generated with modelsummary (see code/make_table.R). Without
+% these, \input-ing a generated table fails with "Environment talltblr undefined",
+% which is not a searchable error message. Leave them in place.
+\usepackage{tabularray}
+\usepackage{codehigh}
+\usepackage[normalem]{ulem}
+\UseTblrLibrary{booktabs}
+\UseTblrLibrary{siunitx}
+\newcommand{\tinytableTabularrayUnderline}[1]{\underline{#1}}
+\newcommand{\tinytableTabularrayStrikeout}[1]{\sout{#1}}
+\NewTableCommand{\tinytableDefineColor}[3]{\definecolor{#1}{#2}{#3}}
+
 % plainnat ships with natbib, so this compiles on any TeX installation.
 % Swap in a journal style (aer.bst, econ.bst) later if you want one.
 \bibliographystyle{plainnat}
@@ -115,6 +127,11 @@ say why it is or is not plausible here. This is the part readers will press on.
 
 Report the estimate, its precision, and what it implies in units a person cares
 about. Then say what would have to be true for the estimate to be wrong.
+
+% Below is the table written by code/make_table.R. Run that script and the table
+% appears here. The \IfFileExists guard means the paper still compiles before you
+% have run it, so nothing is broken on a fresh clone.
+\IfFileExists{tables/results.tex}{\input{tables/results}}{}
 
 % To include a figure produced by your code:
 % \begin{figure}[H]

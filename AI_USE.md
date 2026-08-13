@@ -3,8 +3,11 @@
 **Update this file as you work. Do not write it the night before.**
 
 There are no restrictions on using AI in this course, provided the use is disclosed. A statement
-reporting no AI use at all is equally acceptable. This is assessed on how specific and honest it is,
-not on how much or how little you used.
+reporting no AI use at all is equally acceptable and is assessed the same way.
+
+This file is a required part of the paper. It is assessed on specificity and completeness: it should
+name the tools you used, say what each was used for, describe at least one instance where a tool was
+wrong or unhelpful, and say what you verified and how. Not on how much or how little you used.
 
 The questions below are prompts, not a form. Delete what does not apply, and add anything that does.
 
