@@ -5,6 +5,10 @@
 There are no restrictions on using AI in this course, provided the use is disclosed. A statement
 reporting no AI use at all is equally acceptable and is assessed the same way.
 
+**If you have not used AI on this paper**, the whole file can read: *"I have not used AI tools on
+this paper. I will update this file if that changes."* Answer the questions below with "not
+applicable" and leave it there. That is a complete statement, not a gap.
+
 This file is a required part of the paper. It is assessed on specificity and completeness: it should
 name the tools you used, say what each was used for, describe at least one instance where a tool was
 wrong or unhelpful, and say what you verified and how. Not on how much or how little you used.

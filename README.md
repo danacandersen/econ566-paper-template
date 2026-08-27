@@ -23,21 +23,26 @@ data.** One paragraph is enough. It is the first thing read when the repository 
 
 ```
 paper/       paper.tex and references.bib — the manuscript
-code/        analysis scripts
+code/        analysis scripts — make_table.R and make_table.do do the same job
 data/        data, or a note saying where it came from
 AI_USE.md    your statement on AI use — update it as you work
 ```
 
 ## Compiling the paper
 
-From inside `paper/`:
+Open a terminal in the repository folder — the one containing this `README.md` — then run:
 
 ```
+cd paper
 pdflatex paper
 bibtex   paper
 pdflatex paper
 pdflatex paper
 ```
+
+**The `cd paper` matters.** If you run these from the repository root instead, LaTeX either
+cannot find the file at all, or produces a PDF while BibTeX fails with
+`I couldn't open database file references.bib` and your citations silently come out as `[?]`.
 
 Three LaTeX passes in total: one before BibTeX and two after. The repeated runs are how LaTeX
 resolves citations, cross-references, and page numbers. Most editors (TeXstudio, VS Code with LaTeX
@@ -67,9 +72,18 @@ too**, or the bibliography will not build on anyone else's machine.
 Change the analysis and the paper updates, instead of leaving a stale number behind. Run it once to
 see it work:
 
-```r
-install.packages(c("here", "modelsummary", "tinytable"))
-source("code/make_table.R")
+Work in R or in Stata — whichever you already use. **Both scripts write the same file**,
+`paper/tables/results.tex`, and `paper/paper.tex` picks it up either way. You do not need to
+edit `paper.tex`.
+
+Run either one **from the repository root**, the folder containing this `README.md`:
+
+```
+Rscript code/make_table.R          # R    — first time: install.packages(c("here", "modelsummary", "tinytable"))
+```
+
+```
+do code/make_table.do              # Stata — first time: ssc install estout
 ```
 
 Everything reported in the paper should trace back to code in this repository.
@@ -96,3 +110,26 @@ downloads or builds it instead, and describe the source in `data/README.md`.
 **GitHub refuses any single file over 100 MB, and deleting it afterwards does not fix it** — the file
 stays in the history and your pushes keep failing. Never add a file that large. If you already have
 and your pushes are rejected, email me before trying to repair it yourself.
+
+## When something goes wrong
+
+These are the messages that actually come up. None of them mean your setup is broken.
+
+- **`Citation ... undefined`, or `Reference ... undefined`, on the first pass.** Normal. LaTeX
+  has not read the bibliography yet. They should be gone after the fourth command. If they are
+  still there at the end, run `bibtex paper` again and then `pdflatex paper` twice.
+- **`! I can't find file 'paper'`** — you are not inside the `paper/` folder. `cd paper` first.
+- **`I couldn't open database file references.bib`** — you compiled from the repository root
+  using `paper/paper.tex`. Run the four commands from inside `paper/` instead.
+- **Your PDF shows `?` and `??` and has no references page.** You stopped after one pass. Run
+  all four commands.
+- **A citation prints as `[?]`.** The key is not in `references.bib`. Note that LaTeX still
+  produces a PDF in this case, so check the text, not just whether the file appeared.
+- **`cannot open file 'code/make_table.R'`** — you are not in the repository root.
+- **`Environment talltblr undefined`** — something removed the `tabularray` lines from the
+  preamble of `paper.tex`. Put them back.
+- **modelsummary prints a long warning about preamble packages.** Ignore it. They are already
+  in `paper.tex`.
+
+If you are stuck for more than an evening on any of this, email me. It is setup, not the
+assignment.

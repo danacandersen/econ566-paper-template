@@ -10,6 +10,9 @@
 *.fdb_latexmk
 *.toc
 
+# Stata
+*.smcl
+
 # R
 .Rhistory
 .RData
